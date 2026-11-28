@@ -2,7 +2,7 @@
 
 **A voice-first assistant for ASHA health workers.** Saathi listens to a home visit in Hindi or Hinglish, fills the government forms on its own, tells the ASHA what to ask next, and answers her doubts from official guidelines. She checks a short form and taps once to save and share.
 
-Built for **Build for Bharat · Wispr Flow × Scaler**, theme *Healthcare*.
+Built for **Build for Bharat · Wispr Flow × Scaler**, theme *Healthcare*. Hello
 
 ---
 
