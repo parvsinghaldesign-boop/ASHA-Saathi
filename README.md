@@ -1,1 +1,103 @@
-# ASHA-Saathi
+# ASHA Saathi
+
+**A voice-first assistant for ASHA health workers.** Saathi listens to a home visit in Hindi or Hinglish, fills the government forms on its own, tells the ASHA what to ask next, and answers her doubts from official guidelines. She checks a short form and taps once to save and share.
+
+Built for **Build for Bharat · Wispr Flow × Scaler**, theme *Healthcare*.
+
+---
+
+## Run it (one command)
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+
+```bash
+git clone https://github.com/vedpatil1324-dev/ASHA-Saathi.git
+cd ASHA-Saathi
+docker compose up --build
+```
+
+Open **http://localhost:3000** in **Chrome** (or Edge).
+
+- **No keys are needed.** The app starts and every screen works without any API key.
+- To stop it, press `Ctrl + C`.
+
+**Without Docker:** install Node.js 18 or newer, then run `npm start` and open http://localhost:3000.
+
+---
+
+## Try the main flow (2 minutes)
+
+1. **Home** shows today's round and the shortest walking route. Tap **Meena** (or any stop on the map).
+2. **Before the visit** recaps the last visit. Under **How Saathi listens**, choose:
+   - **Demo conversation**, which plays a recorded Hinglish visit and works anywhere, or
+   - **My microphone**, where Saathi really listens to you (allow the mic when Chrome asks).
+3. Tap **Start listening**. While you talk:
+   - **Ask next** shows what to ask, and moves on as answers come in.
+   - The **checklist** ticks itself.
+   - The **live transcript** shows what was heard, with small chips for each fact found. Danger signs are rose, things to correct are amber.
+   - If it was noisy or unclear, you see **"Didn't catch that, please repeat"**.
+   - Tap the **sparkle (Saathi)** button to pause and ask a doubt in text.
+4. **Finish · check the form.** Every field shows the exact words it came from. Amber **Please check** needs a tap on **Looks right**. Rose **Not asked** was missed.
+5. **Before you leave** gives advice for the family. Tap **Haan, save and share**. The visit is marked done, the map route updates, and **Records** shows where it was saved.
+
+**Also:**
+- **Visits → New household** registers a family by voice (a demo).
+- **Ask** is a chat: type or tap the mic and ask, for example, "newborn ko bukhar hai kya karun".
+
+### Things to say in microphone mode (newborn visit, Rekha Devi)
+
+| Say | Saathi fills |
+|---|---|
+| "Wajan 2.6 kilo hai" / "वजन 2.6 किलो है" | Baby's weight: 2.6 kg |
+| "Naal par thoda tel lagate hain" | Cord: oil being applied (*Please check*) |
+| "Aankh mein thoda kichad aata hai" | Eyes: mild discharge (*Please check*) |
+| "Din mein 8 se 10 baar doodh peeta hai" | Feeding: 8–10 times a day |
+| "Hatheli aur talwe peele nahi hain" | Palms/soles: not yellow |
+| "Rekha ka bukhar 99 ke aas paas hai" | Mother's temperature: about 99°F |
+
+The pregnancy, NCD (CBAC) and TB visits have their own phrases too; see `public/js/extract.js`.
+
+---
+
+## How it works
+
+```
+Microphone ──► Browser speech recognition (hi-IN, free, no key)
+                    │  final sentences + confidence
+                    ▼
+            Built-in rules (extract.js)  ──►  checklist, chips, "ask next", form
+                    │
+                    └─► optional: /api/extract on the server (only if OPENAI_API_KEY is set)
+```
+
+- **Speech to text:** the browser's built-in speech recognition, set to Hindi (India), handles Hindi, Hinglish and English in one sentence. No account or key.
+- **Understanding:** `public/js/extract.js` maps Devanagari and Latin spellings of each word to form fields ("naal par tel" means oil on the cord) and handles "nahi / नहीं" negation and Hindi number words. Risky practices and low-confidence speech are marked *Please check*, never guessed.
+- **Noise and mishearing:** very low confidence, near-empty speech or 12 seconds of silence show "Didn't catch that, please repeat". Every value keeps the words it came from, so a mistake is easy to spot. Nothing is saved until the ASHA confirms.
+- **Optional AI:** set `OPENAI_API_KEY` (for example in a `.env` file, see `.env.example`) and the server also asks a language model to fill fields. If the key is missing, or the service is slow or down, the app keeps using the built-in rules and shows "AI key not set, using built-in rules".
+- **Privacy:** in demo mode nothing leaves the device. In microphone mode the browser's speech service converts speech to text, and only text is sent to the optional AI.
+
+## Project layout
+
+```
+server/server.js     web server + API (Node standard library only, no npm install)
+server/ai.js         optional AI understanding (used only when a key is set)
+public/index.html    screens (template)
+public/css/app.css   design: Poppins, blue #3B6BE0, soft cards, subtle motion
+public/js/engine.js  tiny template engine that updates the page without losing scroll or focus
+public/js/app.js     app logic and all screen states
+public/js/voice.js   microphone + live waveform
+public/js/extract.js speech → form fields rules (Hindi, Hinglish, English)
+public/js/data.js    demo visits, scripts, checklists, advice, records
+test/                tests for the rules (npm test)
+```
+
+## Tests
+
+```bash
+npm test
+```
+
+## Notes
+
+- Live microphone mode needs **Chrome or Edge**, and the page must be opened as `http://localhost` (or over https) for the browser to allow the mic.
+- Data shown is sample data for a demo; the "saved to" apps (Shaishav, ANMOL, MCP card) are simulated.

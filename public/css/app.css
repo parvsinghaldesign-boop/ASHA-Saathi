@@ -1,0 +1,65 @@
+/* ASHA Saathi — styles. Bundled fonts are a fallback when Google Fonts is unreachable. */
+@font-face{font-family:"Poppins Local";src:url("../fonts/Poppins-Regular.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"Poppins Local";src:url("../fonts/Poppins-Medium.ttf") format("truetype");font-weight:500}
+@font-face{font-family:"Poppins Local";src:url("../fonts/Poppins-Bold.ttf") format("truetype");font-weight:600 700}
+@font-face{font-family:"DM Sans Local";src:url("../fonts/DMSans.ttf") format("truetype");font-weight:100 1000}
+html,body{margin:0;min-height:100%;background:#E9EEFB}
+body{display:flex;justify-content:center;align-items:center;min-height:100vh}
+@media (max-width:430px){body{background:#F7F9FF;align-items:flex-start}}
+#app{width:390px;height:844px;box-shadow:0 20px 60px rgba(27,63,168,0.18);border-radius:28px;overflow:hidden}
+@media (max-width:430px){#app{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none}.ph{width:100vw!important;height:100%!important}}
+.ph{width:390px;height:844px;position:relative;overflow:hidden;background:#F7F9FF;font-family:Poppins,"Poppins Local",system-ui,sans-serif;color:#1B1F3B;display:flex;flex-direction:column}
+.ph *{box-sizing:border-box}
+.ph p{margin:0}
+:where(.ph button){font-family:inherit;cursor:pointer;border:none;padding:0;margin:0;text-align:left;color:inherit;background:none}
+.screen.col>*,.scr>.col>*{flex-shrink:0}
+.scr{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-ms-overflow-style:none}
+.scr::-webkit-scrollbar{display:none;width:0;height:0}
+.col{display:flex;flex-direction:column;align-items:flex-start}
+.row{display:flex;align-items:center}
+.nw{white-space:nowrap}
+.st{align-self:stretch}
+.f1{flex:1 1 0;min-width:0}
+.t8{font-size:8px;line-height:16px}
+.t11{font-size:11px;line-height:16px}
+.t12{font-size:12px;line-height:16px}
+.t13{font-size:13px;line-height:20px}
+.t14{font-size:14px;line-height:20px}
+.t17{font-size:17px;line-height:24px}
+.t24{font-size:24px;line-height:32px}
+.w4{font-weight:400}.w5{font-weight:500}.w6{font-weight:600}.w7{font-weight:700}
+.mut{color:#4A4F6A}
+.card{background:#FFFFFF}
+.bub{border-radius:18px;padding:9px 13px;max-width:270px}
+.btnP{flex:1 1 0;min-width:0;height:56px;border-radius:39px;display:flex;justify-content:center;align-items:center;gap:8px;padding:0 22px;color:#FFFFFF;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap}
+.ph button{transition:transform .16s ease, box-shadow .2s ease, background-color .25s ease, opacity .2s ease}
+.ph button:active{transform:scale(0.97)}
+.ph button:focus-visible{outline:3px solid #1B3FA8;outline-offset:2px}
+.lift{transition:transform .2s ease, box-shadow .2s ease}
+.lift:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(27,63,168,0.10)}
+.screen{animation:screenIn .36s cubic-bezier(.2,.8,.2,1) both}
+.rise{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
+.pop{animation:pop .34s cubic-bezier(.3,1.6,.5,1) both}
+.float{animation:floaty 5.5s ease-in-out infinite}
+.sheet{animation:sheetUp .38s cubic-bezier(.2,.8,.2,1) both}
+.fade{animation:fadeIn .3s ease both}
+.pin{transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.pin:hover{transform:translateY(-3px) scale(1.06)}
+.route-dash{animation:routeDash 1.2s linear infinite}
+.you-pulse{animation:youPulse 1.8s ease-out infinite;transform-origin:40px 150px}
+.blink{animation:blink 1.4s ease-in-out infinite}
+.bar{transition:height .22s ease}
+.tick{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.knob{transition:left .3s cubic-bezier(.2,.8,.2,1)}
+.fill{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.dot{transition:background-color .3s ease, box-shadow .3s ease}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes sheetUp{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes routeDash{to{stroke-dashoffset:-16.5}}
+@keyframes youPulse{0%{transform:scale(0.6);opacity:0.5}100%{transform:scale(1.7);opacity:0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.screen,.rise,.pop,.float,.sheet,.fade,.route-dash,.you-pulse,.blink{animation:none}.ph button:active{transform:none}.lift:hover,.pin:hover{transform:none}.bar,.tick,.knob,.fill{transition:none}}
